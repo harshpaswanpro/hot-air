@@ -1,0 +1,128 @@
+skill,tool,used,first_timers_who_want_it,used_and_want_again
+agents,LangChain,1192,350,291
+agents,OpenAI Agents SDK,889,262,207
+agents,LangGraph,707,243,210
+agents,Llama Stack,645,203,143
+agents,Hermes Agent,356,176,114
+agents,Google ADK,464,165,123
+agents,Pydantic AI,303,109,94
+agents,Vercel AI SDK,287,68,68
+agents,Terminal Use,715,55,307
+agents,CrewAI,155,51,22
+agents,Semantic Kernel,136,41,29
+agents,Strands,108,27,25
+agents,AutoGen,103,24,25
+agents,DSPy,86,22,20
+agents,Mastra,60,20,11
+agents,Atomic Agents,36,17,7
+agents,Smolagents,49,14,7
+agents,Instructor,29,12,3
+agents,21st.dev,28,11,7
+agents,Dify,59,11,7
+agents,Agno,34,8,8
+agents,GripTape,19,7,2
+automation,n8n,1240,591,366
+automation,Zapier,658,143,110
+automation,Make,1527,68,615
+automation,Temporal,186,63,63
+automation,Trigger.dev,37,24,7
+automation,DBOS,34,18,10
+automation,Bubble Lab,18,17,3
+automation,Relay.app,29,14,6
+automation,Cofia,14,13,1
+automation,Prefect,61,13,18
+automation,Gumloop,33,11,2
+automation,Activepieces,24,10,5
+automation,Inngest,38,9,6
+coding,Claude Code,7747,334,3625
+coding,GitHub Copilot,6917,156,1925
+coding,OpenAI Codex,3383,125,1185
+coding,Cursor,2918,83,659
+coding,Gemini Code Assist,1605,76,335
+coding,Google Antigravity,1771,61,452
+coding,JetBrains AI,1464,46,321
+coding,Open Code,1534,36,705
+coding,Pi,461,23,208
+coding,Mistral Vibe,322,15,108
+coding,Google Jules,207,14,31
+coding,Amazon Q Developer,385,13,65
+coding,Emdash,28,11,9
+coding,Warp,544,10,96
+coding,BLACKBOX AI,102,9,14
+coding,Windsurf,693,8,85
+coding,Devin,285,7,66
+coding,Replit Agent,186,6,31
+coding,Codium (Qodo),134,5,13
+coding,Cline,480,4,60
+coding,Continue,383,4,59
+coding,Tabnine,192,4,10
+coding,Aider,188,3,16
+coding,Kilo Code,310,3,57
+coding,Approxima,8,2,1
+coding,Augment Code,82,2,11
+coding,Supermaven,87,2,15
+coding,Trae,85,2,9
+coding,ECA,9,1,4
+coding,Sourcegraph Cody,45,1,2
+coding,Syntropy,4,1,1
+coding,Kavia AI,5,0,0
+coding,Sweep,6,0,2
+evals,Sentry,506,130,144
+evals,LangSmith,298,119,64
+evals,Datadog LLM,180,118,46
+evals,MLflow,251,107,53
+evals,Langfuse,270,70,83
+evals,Weights & Biases,161,45,43
+evals,DeepEval,54,30,14
+evals,LangWatch,32,25,7
+evals,Respan,45,25,6
+evals,Braintrust,54,21,10
+evals,Arize AI,64,18,7
+evals,Promptfoo,51,18,9
+evals,Galileo AI,32,17,6
+evals,HoneyHive,13,17,4
+evals,Chamber,19,15,4
+evals,Agenta,46,14,15
+evals,Humanloop,18,13,2
+evals,Future AGI,12,11,1
+evals,Confident AI,16,10,2
+evals,Opik,21,10,5
+evals,Ragas,44,10,13
+evals,Lunary,11,9,2
+evals,Helicone,22,8,3
+evals,Patronus AI,17,8,3
+evals,Portkey,33,8,7
+evals,Traceloop,16,8,2
+evals,Sentrial,14,6,1
+evals,Athina AI,16,5,1
+evals,PromptLayer,23,5,5
+evals,Ashr,14,3,2
+evals,Moda,12,3,2
+evals,Parea AI,6,2,0
+memory,Mem0,170,207,23
+memory,LangMem,121,159,27
+memory,Supermemory,73,128,9
+memory,Graphiti,73,72,10
+memory,Cognee,35,62,3
+memory,Zep,63,60,7
+memory,Memary,84,56,7
+memory,Letta,67,53,7
+memory,Hyperspell,44,33,7
+nocode,Lovable,737,119,106
+nocode,Replit,508,92,69
+nocode,v0,516,50,69
+nocode,Stack AI,79,45,27
+nocode,Langflow,98,44,27
+nocode,Bolt.new,293,32,26
+nocode,Base44,168,29,23
+nocode,Voiceflow,33,19,6
+nocode,Rivet,20,17,2
+nocode,Glue,28,16,4
+nocode,Create,23,13,6
+nocode,Flowise,38,11,4
+nocode,Sparkles,16,9,2
+nocode,Relevance AI,20,8,5
+nocode,Botpress,23,7,7
+nocode,Wordware,13,7,2
+nocode,Marblism,10,4,3
+nocode,Pickaxe,8,3,1

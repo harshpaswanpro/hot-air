@@ -1,0 +1,481 @@
+person,skill,used,want_next
+member-001,Build an AI agent,yes,yes
+member-001,Automate your week,no,yes
+member-001,Prompting basics,yes,no
+member-001,Test your AI app,no,no
+member-002,Build an AI agent,no,yes
+member-002,Automate your week,no,yes
+member-002,Prompting basics,yes,yes
+member-002,Test your AI app,no,no
+member-003,Build an AI agent,no,no
+member-003,Automate your week,no,yes
+member-003,Prompting basics,yes,no
+member-003,Test your AI app,no,no
+member-004,Build an AI agent,no,yes
+member-004,Automate your week,no,no
+member-004,Prompting basics,yes,yes
+member-004,Test your AI app,no,yes
+member-005,Build an AI agent,no,no
+member-005,Automate your week,no,yes
+member-005,Prompting basics,no,no
+member-005,Test your AI app,no,no
+member-006,Build an AI agent,no,yes
+member-006,Automate your week,no,no
+member-006,Prompting basics,yes,no
+member-006,Test your AI app,no,yes
+member-007,Build an AI agent,yes,no
+member-007,Automate your week,yes,no
+member-007,Prompting basics,yes,no
+member-007,Test your AI app,no,yes
+member-008,Build an AI agent,no,yes
+member-008,Automate your week,no,yes
+member-008,Prompting basics,yes,no
+member-008,Test your AI app,no,no
+member-009,Build an AI agent,no,yes
+member-009,Automate your week,yes,yes
+member-009,Prompting basics,yes,no
+member-009,Test your AI app,no,no
+member-010,Build an AI agent,yes,no
+member-010,Automate your week,yes,no
+member-010,Prompting basics,no,no
+member-010,Test your AI app,no,no
+member-011,Build an AI agent,yes,yes
+member-011,Automate your week,no,no
+member-011,Prompting basics,yes,no
+member-011,Test your AI app,no,no
+member-012,Build an AI agent,no,yes
+member-012,Automate your week,no,yes
+member-012,Prompting basics,yes,no
+member-012,Test your AI app,no,yes
+member-013,Build an AI agent,yes,yes
+member-013,Automate your week,no,no
+member-013,Prompting basics,yes,yes
+member-013,Test your AI app,no,no
+member-014,Build an AI agent,yes,yes
+member-014,Automate your week,yes,yes
+member-014,Prompting basics,yes,yes
+member-014,Test your AI app,yes,no
+member-015,Build an AI agent,yes,no
+member-015,Automate your week,yes,no
+member-015,Prompting basics,yes,no
+member-015,Test your AI app,no,no
+member-016,Build an AI agent,yes,no
+member-016,Automate your week,yes,yes
+member-016,Prompting basics,yes,no
+member-016,Test your AI app,no,no
+member-017,Build an AI agent,yes,yes
+member-017,Automate your week,yes,yes
+member-017,Prompting basics,yes,no
+member-017,Test your AI app,no,yes
+member-018,Build an AI agent,no,no
+member-018,Automate your week,no,no
+member-018,Prompting basics,no,no
+member-018,Test your AI app,no,no
+member-019,Build an AI agent,no,yes
+member-019,Automate your week,yes,no
+member-019,Prompting basics,no,no
+member-019,Test your AI app,no,no
+member-020,Build an AI agent,no,no
+member-020,Automate your week,no,no
+member-020,Prompting basics,yes,no
+member-020,Test your AI app,no,no
+member-021,Build an AI agent,no,yes
+member-021,Automate your week,no,no
+member-021,Prompting basics,yes,yes
+member-021,Test your AI app,no,yes
+member-022,Build an AI agent,no,no
+member-022,Automate your week,yes,yes
+member-022,Prompting basics,yes,no
+member-022,Test your AI app,no,no
+member-023,Build an AI agent,yes,yes
+member-023,Automate your week,no,yes
+member-023,Prompting basics,no,yes
+member-023,Test your AI app,no,no
+member-024,Build an AI agent,no,no
+member-024,Automate your week,no,yes
+member-024,Prompting basics,yes,no
+member-024,Test your AI app,no,no
+member-025,Build an AI agent,no,no
+member-025,Automate your week,yes,yes
+member-025,Prompting basics,yes,no
+member-025,Test your AI app,no,no
+member-026,Build an AI agent,yes,yes
+member-026,Automate your week,no,no
+member-026,Prompting basics,yes,no
+member-026,Test your AI app,no,yes
+member-027,Build an AI agent,no,yes
+member-027,Automate your week,no,yes
+member-027,Prompting basics,yes,no
+member-027,Test your AI app,no,yes
+member-028,Build an AI agent,yes,no
+member-028,Automate your week,no,no
+member-028,Prompting basics,yes,no
+member-028,Test your AI app,no,yes
+member-029,Build an AI agent,no,yes
+member-029,Automate your week,no,no
+member-029,Prompting basics,yes,no
+member-029,Test your AI app,no,no
+member-030,Build an AI agent,yes,yes
+member-030,Automate your week,no,yes
+member-030,Prompting basics,yes,no
+member-030,Test your AI app,no,yes
+member-031,Build an AI agent,no,no
+member-031,Automate your week,no,no
+member-031,Prompting basics,yes,yes
+member-031,Test your AI app,no,no
+member-032,Build an AI agent,no,no
+member-032,Automate your week,no,no
+member-032,Prompting basics,yes,no
+member-032,Test your AI app,no,no
+member-033,Build an AI agent,no,no
+member-033,Automate your week,no,no
+member-033,Prompting basics,yes,no
+member-033,Test your AI app,no,yes
+member-034,Build an AI agent,no,yes
+member-034,Automate your week,no,yes
+member-034,Prompting basics,yes,yes
+member-034,Test your AI app,no,yes
+member-035,Build an AI agent,no,yes
+member-035,Automate your week,no,no
+member-035,Prompting basics,yes,yes
+member-035,Test your AI app,no,no
+member-036,Build an AI agent,yes,no
+member-036,Automate your week,no,yes
+member-036,Prompting basics,yes,yes
+member-036,Test your AI app,no,no
+member-037,Build an AI agent,no,no
+member-037,Automate your week,no,yes
+member-037,Prompting basics,yes,no
+member-037,Test your AI app,no,no
+member-038,Build an AI agent,no,no
+member-038,Automate your week,yes,no
+member-038,Prompting basics,yes,no
+member-038,Test your AI app,no,no
+member-039,Build an AI agent,no,no
+member-039,Automate your week,no,no
+member-039,Prompting basics,no,no
+member-039,Test your AI app,no,yes
+member-040,Build an AI agent,no,no
+member-040,Automate your week,no,no
+member-040,Prompting basics,yes,no
+member-040,Test your AI app,no,yes
+member-041,Build an AI agent,no,yes
+member-041,Automate your week,yes,no
+member-041,Prompting basics,yes,no
+member-041,Test your AI app,no,no
+member-042,Build an AI agent,no,yes
+member-042,Automate your week,yes,no
+member-042,Prompting basics,no,no
+member-042,Test your AI app,no,no
+member-043,Build an AI agent,yes,yes
+member-043,Automate your week,yes,no
+member-043,Prompting basics,no,no
+member-043,Test your AI app,no,yes
+member-044,Build an AI agent,no,no
+member-044,Automate your week,yes,no
+member-044,Prompting basics,yes,no
+member-044,Test your AI app,no,yes
+member-045,Build an AI agent,no,yes
+member-045,Automate your week,yes,yes
+member-045,Prompting basics,yes,yes
+member-045,Test your AI app,yes,no
+member-046,Build an AI agent,no,no
+member-046,Automate your week,no,no
+member-046,Prompting basics,yes,no
+member-046,Test your AI app,no,no
+member-047,Build an AI agent,no,no
+member-047,Automate your week,no,no
+member-047,Prompting basics,yes,yes
+member-047,Test your AI app,no,no
+member-048,Build an AI agent,yes,yes
+member-048,Automate your week,no,yes
+member-048,Prompting basics,yes,no
+member-048,Test your AI app,no,no
+member-049,Build an AI agent,no,yes
+member-049,Automate your week,yes,no
+member-049,Prompting basics,yes,no
+member-049,Test your AI app,no,yes
+member-050,Build an AI agent,no,no
+member-050,Automate your week,yes,no
+member-050,Prompting basics,yes,no
+member-050,Test your AI app,no,no
+member-051,Build an AI agent,no,no
+member-051,Automate your week,no,no
+member-051,Prompting basics,yes,no
+member-051,Test your AI app,no,no
+member-052,Build an AI agent,yes,no
+member-052,Automate your week,no,yes
+member-052,Prompting basics,yes,no
+member-052,Test your AI app,no,yes
+member-053,Build an AI agent,no,yes
+member-053,Automate your week,no,no
+member-053,Prompting basics,yes,no
+member-053,Test your AI app,no,no
+member-054,Build an AI agent,no,no
+member-054,Automate your week,no,no
+member-054,Prompting basics,yes,no
+member-054,Test your AI app,no,no
+member-055,Build an AI agent,no,yes
+member-055,Automate your week,yes,no
+member-055,Prompting basics,yes,no
+member-055,Test your AI app,no,yes
+member-056,Build an AI agent,yes,yes
+member-056,Automate your week,no,no
+member-056,Prompting basics,yes,yes
+member-056,Test your AI app,no,no
+member-057,Build an AI agent,no,yes
+member-057,Automate your week,no,no
+member-057,Prompting basics,yes,yes
+member-057,Test your AI app,no,yes
+member-058,Build an AI agent,no,yes
+member-058,Automate your week,no,no
+member-058,Prompting basics,yes,no
+member-058,Test your AI app,no,no
+member-059,Build an AI agent,no,yes
+member-059,Automate your week,no,no
+member-059,Prompting basics,yes,no
+member-059,Test your AI app,no,no
+member-060,Build an AI agent,no,no
+member-060,Automate your week,no,yes
+member-060,Prompting basics,yes,no
+member-060,Test your AI app,no,yes
+member-061,Build an AI agent,no,yes
+member-061,Automate your week,no,no
+member-061,Prompting basics,yes,no
+member-061,Test your AI app,no,no
+member-062,Build an AI agent,yes,yes
+member-062,Automate your week,yes,no
+member-062,Prompting basics,yes,no
+member-062,Test your AI app,yes,no
+member-063,Build an AI agent,yes,yes
+member-063,Automate your week,yes,no
+member-063,Prompting basics,yes,no
+member-063,Test your AI app,no,yes
+member-064,Build an AI agent,no,no
+member-064,Automate your week,no,yes
+member-064,Prompting basics,yes,no
+member-064,Test your AI app,no,no
+member-065,Build an AI agent,no,no
+member-065,Automate your week,no,no
+member-065,Prompting basics,yes,no
+member-065,Test your AI app,no,no
+member-066,Build an AI agent,yes,no
+member-066,Automate your week,yes,yes
+member-066,Prompting basics,yes,no
+member-066,Test your AI app,no,no
+member-067,Build an AI agent,no,yes
+member-067,Automate your week,no,yes
+member-067,Prompting basics,yes,no
+member-067,Test your AI app,no,no
+member-068,Build an AI agent,no,yes
+member-068,Automate your week,no,no
+member-068,Prompting basics,yes,no
+member-068,Test your AI app,no,yes
+member-069,Build an AI agent,yes,no
+member-069,Automate your week,no,no
+member-069,Prompting basics,yes,no
+member-069,Test your AI app,no,no
+member-070,Build an AI agent,yes,yes
+member-070,Automate your week,yes,yes
+member-070,Prompting basics,yes,yes
+member-070,Test your AI app,no,no
+member-071,Build an AI agent,no,no
+member-071,Automate your week,no,yes
+member-071,Prompting basics,yes,no
+member-071,Test your AI app,no,yes
+member-072,Build an AI agent,yes,no
+member-072,Automate your week,no,no
+member-072,Prompting basics,yes,yes
+member-072,Test your AI app,no,no
+member-073,Build an AI agent,no,yes
+member-073,Automate your week,no,no
+member-073,Prompting basics,yes,no
+member-073,Test your AI app,no,yes
+member-074,Build an AI agent,no,no
+member-074,Automate your week,no,yes
+member-074,Prompting basics,yes,no
+member-074,Test your AI app,no,no
+member-075,Build an AI agent,no,no
+member-075,Automate your week,yes,no
+member-075,Prompting basics,yes,no
+member-075,Test your AI app,no,yes
+member-076,Build an AI agent,no,no
+member-076,Automate your week,yes,yes
+member-076,Prompting basics,yes,no
+member-076,Test your AI app,no,no
+member-077,Build an AI agent,no,yes
+member-077,Automate your week,no,no
+member-077,Prompting basics,yes,no
+member-077,Test your AI app,no,yes
+member-078,Build an AI agent,no,no
+member-078,Automate your week,no,no
+member-078,Prompting basics,no,yes
+member-078,Test your AI app,no,yes
+member-079,Build an AI agent,no,no
+member-079,Automate your week,no,yes
+member-079,Prompting basics,yes,no
+member-079,Test your AI app,yes,no
+member-080,Build an AI agent,no,yes
+member-080,Automate your week,no,no
+member-080,Prompting basics,yes,no
+member-080,Test your AI app,no,yes
+member-081,Build an AI agent,no,no
+member-081,Automate your week,yes,no
+member-081,Prompting basics,yes,no
+member-081,Test your AI app,no,no
+member-082,Build an AI agent,no,yes
+member-082,Automate your week,yes,no
+member-082,Prompting basics,no,no
+member-082,Test your AI app,yes,no
+member-083,Build an AI agent,yes,no
+member-083,Automate your week,no,yes
+member-083,Prompting basics,no,no
+member-083,Test your AI app,no,yes
+member-084,Build an AI agent,no,no
+member-084,Automate your week,no,yes
+member-084,Prompting basics,yes,no
+member-084,Test your AI app,no,no
+member-085,Build an AI agent,yes,no
+member-085,Automate your week,no,no
+member-085,Prompting basics,yes,no
+member-085,Test your AI app,no,yes
+member-086,Build an AI agent,no,yes
+member-086,Automate your week,yes,no
+member-086,Prompting basics,yes,no
+member-086,Test your AI app,no,no
+member-087,Build an AI agent,yes,no
+member-087,Automate your week,yes,no
+member-087,Prompting basics,yes,no
+member-087,Test your AI app,no,no
+member-088,Build an AI agent,no,yes
+member-088,Automate your week,no,no
+member-088,Prompting basics,yes,no
+member-088,Test your AI app,no,yes
+member-089,Build an AI agent,no,no
+member-089,Automate your week,no,no
+member-089,Prompting basics,yes,yes
+member-089,Test your AI app,no,no
+member-090,Build an AI agent,no,no
+member-090,Automate your week,no,yes
+member-090,Prompting basics,yes,no
+member-090,Test your AI app,no,no
+member-091,Build an AI agent,yes,no
+member-091,Automate your week,yes,yes
+member-091,Prompting basics,yes,no
+member-091,Test your AI app,no,no
+member-092,Build an AI agent,no,no
+member-092,Automate your week,yes,yes
+member-092,Prompting basics,no,yes
+member-092,Test your AI app,yes,no
+member-093,Build an AI agent,yes,no
+member-093,Automate your week,no,yes
+member-093,Prompting basics,yes,no
+member-093,Test your AI app,no,yes
+member-094,Build an AI agent,no,no
+member-094,Automate your week,yes,yes
+member-094,Prompting basics,yes,yes
+member-094,Test your AI app,yes,yes
+member-095,Build an AI agent,no,yes
+member-095,Automate your week,no,no
+member-095,Prompting basics,no,no
+member-095,Test your AI app,no,no
+member-096,Build an AI agent,yes,yes
+member-096,Automate your week,no,no
+member-096,Prompting basics,yes,no
+member-096,Test your AI app,no,no
+member-097,Build an AI agent,no,yes
+member-097,Automate your week,no,yes
+member-097,Prompting basics,yes,no
+member-097,Test your AI app,no,no
+member-098,Build an AI agent,no,no
+member-098,Automate your week,no,yes
+member-098,Prompting basics,yes,no
+member-098,Test your AI app,no,no
+member-099,Build an AI agent,yes,no
+member-099,Automate your week,no,no
+member-099,Prompting basics,no,no
+member-099,Test your AI app,no,no
+member-100,Build an AI agent,no,no
+member-100,Automate your week,no,no
+member-100,Prompting basics,yes,no
+member-100,Test your AI app,yes,no
+member-101,Build an AI agent,no,no
+member-101,Automate your week,yes,yes
+member-101,Prompting basics,yes,no
+member-101,Test your AI app,no,no
+member-102,Build an AI agent,no,no
+member-102,Automate your week,yes,no
+member-102,Prompting basics,yes,no
+member-102,Test your AI app,no,no
+member-103,Build an AI agent,no,yes
+member-103,Automate your week,yes,yes
+member-103,Prompting basics,yes,no
+member-103,Test your AI app,no,no
+member-104,Build an AI agent,no,no
+member-104,Automate your week,no,no
+member-104,Prompting basics,no,no
+member-104,Test your AI app,no,no
+member-105,Build an AI agent,no,no
+member-105,Automate your week,no,no
+member-105,Prompting basics,yes,no
+member-105,Test your AI app,no,yes
+member-106,Build an AI agent,no,yes
+member-106,Automate your week,yes,no
+member-106,Prompting basics,no,no
+member-106,Test your AI app,yes,no
+member-107,Build an AI agent,no,yes
+member-107,Automate your week,no,no
+member-107,Prompting basics,yes,no
+member-107,Test your AI app,yes,yes
+member-108,Build an AI agent,no,no
+member-108,Automate your week,no,yes
+member-108,Prompting basics,yes,yes
+member-108,Test your AI app,no,yes
+member-109,Build an AI agent,yes,yes
+member-109,Automate your week,no,yes
+member-109,Prompting basics,yes,no
+member-109,Test your AI app,no,no
+member-110,Build an AI agent,no,no
+member-110,Automate your week,no,yes
+member-110,Prompting basics,yes,yes
+member-110,Test your AI app,no,yes
+member-111,Build an AI agent,no,yes
+member-111,Automate your week,no,no
+member-111,Prompting basics,yes,no
+member-111,Test your AI app,no,no
+member-112,Build an AI agent,no,yes
+member-112,Automate your week,no,no
+member-112,Prompting basics,no,no
+member-112,Test your AI app,no,no
+member-113,Build an AI agent,no,yes
+member-113,Automate your week,no,no
+member-113,Prompting basics,yes,yes
+member-113,Test your AI app,no,no
+member-114,Build an AI agent,no,no
+member-114,Automate your week,no,no
+member-114,Prompting basics,yes,no
+member-114,Test your AI app,no,yes
+member-115,Build an AI agent,yes,yes
+member-115,Automate your week,no,no
+member-115,Prompting basics,yes,no
+member-115,Test your AI app,no,yes
+member-116,Build an AI agent,no,no
+member-116,Automate your week,no,no
+member-116,Prompting basics,yes,no
+member-116,Test your AI app,no,no
+member-117,Build an AI agent,yes,no
+member-117,Automate your week,no,yes
+member-117,Prompting basics,yes,yes
+member-117,Test your AI app,no,yes
+member-118,Build an AI agent,no,yes
+member-118,Automate your week,no,no
+member-118,Prompting basics,yes,no
+member-118,Test your AI app,no,yes
+member-119,Build an AI agent,no,yes
+member-119,Automate your week,no,no
+member-119,Prompting basics,yes,no
+member-119,Test your AI app,no,no
+member-120,Build an AI agent,no,yes
+member-120,Automate your week,no,no
+member-120,Prompting basics,yes,no
+member-120,Test your AI app,no,yes
