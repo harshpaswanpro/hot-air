@@ -1,0 +1,8 @@
+# Everything you can change without touching code
+box_ticker_share: 0.8     # someone who ticks this share of the tools in a group is left out
+resamples: 2000           # repeat samples behind the ranges
+seed: 7
+small_crowd: 100          # flag a result built on fewer past users than this
+test:                     # the sign-up page test in the memo
+  baseline: 0.05          # assumed sign-up rate, replace with your own
+  lift: 0.02              # smallest gain worth finding
