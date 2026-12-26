@@ -1,0 +1,744 @@
+{
+ "answers": 30903,
+ "box_tickers": 493,
+ "crowds": {
+  "all": {
+   "people": 30410,
+   "order": [
+    "agents",
+    "automation",
+    "coding",
+    "evals",
+    "memory",
+    "nocode"
+   ],
+   "skills": {
+    "agents": {
+     "used": 3064,
+     "new": 897,
+     "kept": 1029,
+     "keep": 0.3358,
+     "keep_range": [
+      0.3193,
+      0.353
+     ],
+     "stay": 301.2,
+     "stay_range": [
+      277.2,
+      326.3
+     ],
+     "wins": 0.9255,
+     "hopefuls_per_user": 0.293,
+     "small": false
+    },
+    "automation": {
+     "used": 3072,
+     "new": 776,
+     "kept": 1100,
+     "keep": 0.3581,
+     "keep_range": [
+      0.3413,
+      0.3752
+     ],
+     "stay": 277.9,
+     "stay_range": [
+      254.5,
+      300.9
+     ],
+     "wins": 0.0745,
+     "hopefuls_per_user": 0.253,
+     "small": false
+    },
+    "coding": {
+     "used": 11360,
+     "new": 463,
+     "kept": 5736,
+     "keep": 0.5049,
+     "keep_range": [
+      0.4962,
+      0.5143
+     ],
+     "stay": 233.8,
+     "stay_range": [
+      211.8,
+      254.5
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.041,
+     "small": false
+    },
+    "evals": {
+     "used": 1389,
+     "new": 524,
+     "kept": 417,
+     "keep": 0.3002,
+     "keep_range": [
+      0.2759,
+      0.325
+     ],
+     "stay": 157.3,
+     "stay_range": [
+      139.6,
+      175.8
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.377,
+     "small": false
+    },
+    "memory": {
+     "used": 447,
+     "new": 466,
+     "kept": 80,
+     "keep": 0.179,
+     "keep_range": [
+      0.1445,
+      0.2151
+     ],
+     "stay": 83.4,
+     "stay_range": [
+      66.1,
+      102.4
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 1.043,
+     "small": false
+    },
+    "nocode": {
+     "used": 1580,
+     "new": 313,
+     "kept": 272,
+     "keep": 0.1722,
+     "keep_range": [
+      0.1536,
+      0.1901
+     ],
+     "stay": 53.9,
+     "stay_range": [
+      45.9,
+      62.3
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.198,
+     "small": false
+    }
+   }
+  },
+  "india": {
+   "people": 1236,
+   "order": [
+    "agents",
+    "automation",
+    "evals",
+    "memory",
+    "coding",
+    "nocode"
+   ],
+   "skills": {
+    "agents": {
+     "used": 252,
+     "new": 93,
+     "kept": 101,
+     "keep": 0.4008,
+     "keep_range": [
+      0.3414,
+      0.4625
+     ],
+     "stay": 37.3,
+     "stay_range": [
+      28.8,
+      46.6
+     ],
+     "wins": 0.968,
+     "hopefuls_per_user": 0.369,
+     "small": false
+    },
+    "automation": {
+     "used": 184,
+     "new": 73,
+     "kept": 71,
+     "keep": 0.3859,
+     "keep_range": [
+      0.3172,
+      0.4531
+     ],
+     "stay": 28.2,
+     "stay_range": [
+      20.6,
+      35.9
+     ],
+     "wins": 0.0315,
+     "hopefuls_per_user": 0.397,
+     "small": false
+    },
+    "coding": {
+     "used": 572,
+     "new": 27,
+     "kept": 299,
+     "keep": 0.5227,
+     "keep_range": [
+      0.4803,
+      0.562
+     ],
+     "stay": 14.1,
+     "stay_range": [
+      8.8,
+      19.8
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.047,
+     "small": false
+    },
+    "evals": {
+     "used": 111,
+     "new": 56,
+     "kept": 37,
+     "keep": 0.3333,
+     "keep_range": [
+      0.2477,
+      0.4231
+     ],
+     "stay": 18.7,
+     "stay_range": [
+      12.4,
+      25.7
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.505,
+     "small": false
+    },
+    "memory": {
+     "used": 68,
+     "new": 82,
+     "kept": 15,
+     "keep": 0.2206,
+     "keep_range": [
+      0.1235,
+      0.3231
+     ],
+     "stay": 18.1,
+     "stay_range": [
+      9.7,
+      27.6
+     ],
+     "wins": 0.0005,
+     "hopefuls_per_user": 1.206,
+     "small": true
+    },
+    "nocode": {
+     "used": 194,
+     "new": 45,
+     "kept": 39,
+     "keep": 0.201,
+     "keep_range": [
+      0.1451,
+      0.2597
+     ],
+     "stay": 9.0,
+     "stay_range": [
+      5.9,
+      12.9
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.232,
+     "small": false
+    }
+   }
+  },
+  "students": {
+   "people": 3076,
+   "order": [
+    "automation",
+    "coding",
+    "agents",
+    "evals",
+    "memory",
+    "nocode"
+   ],
+   "skills": {
+    "agents": {
+     "used": 210,
+     "new": 68,
+     "kept": 74,
+     "keep": 0.3524,
+     "keep_range": [
+      0.287,
+      0.4192
+     ],
+     "stay": 24.0,
+     "stay_range": [
+      17.0,
+      31.9
+     ],
+     "wins": 0.0075,
+     "hopefuls_per_user": 0.324,
+     "small": false
+    },
+    "automation": {
+     "used": 242,
+     "new": 80,
+     "kept": 112,
+     "keep": 0.4628,
+     "keep_range": [
+      0.4007,
+      0.5259
+     ],
+     "stay": 37.0,
+     "stay_range": [
+      28.0,
+      47.6
+     ],
+     "wins": 0.9805,
+     "hopefuls_per_user": 0.331,
+     "small": false
+    },
+    "coding": {
+     "used": 791,
+     "new": 53,
+     "kept": 363,
+     "keep": 0.4589,
+     "keep_range": [
+      0.4239,
+      0.4923
+     ],
+     "stay": 24.3,
+     "stay_range": [
+      17.8,
+      31.3
+     ],
+     "wins": 0.012,
+     "hopefuls_per_user": 0.067,
+     "small": false
+    },
+    "evals": {
+     "used": 76,
+     "new": 36,
+     "kept": 28,
+     "keep": 0.3684,
+     "keep_range": [
+      0.2602,
+      0.48
+     ],
+     "stay": 13.3,
+     "stay_range": [
+      8.0,
+      19.7
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.474,
+     "small": true
+    },
+    "memory": {
+     "used": 50,
+     "new": 39,
+     "kept": 12,
+     "keep": 0.24,
+     "keep_range": [
+      0.125,
+      0.3721
+     ],
+     "stay": 9.4,
+     "stay_range": [
+      4.5,
+      15.6
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.78,
+     "small": true
+    },
+    "nocode": {
+     "used": 164,
+     "new": 25,
+     "kept": 38,
+     "keep": 0.2317,
+     "keep_range": [
+      0.1678,
+      0.2941
+     ],
+     "stay": 5.8,
+     "stay_range": [
+      3.2,
+      8.9
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.152,
+     "small": false
+    }
+   }
+  },
+  "course": {
+   "people": 3363,
+   "order": [
+    "agents",
+    "automation",
+    "evals",
+    "memory",
+    "coding",
+    "nocode"
+   ],
+   "skills": {
+    "agents": {
+     "used": 618,
+     "new": 182,
+     "kept": 210,
+     "keep": 0.3398,
+     "keep_range": [
+      0.3025,
+      0.3792
+     ],
+     "stay": 61.8,
+     "stay_range": [
+      51.6,
+      73.4
+     ],
+     "wins": 0.7015,
+     "hopefuls_per_user": 0.294,
+     "small": false
+    },
+    "automation": {
+     "used": 432,
+     "new": 154,
+     "kept": 163,
+     "keep": 0.3773,
+     "keep_range": [
+      0.3302,
+      0.4217
+     ],
+     "stay": 58.1,
+     "stay_range": [
+      47.3,
+      69.8
+     ],
+     "wins": 0.2985,
+     "hopefuls_per_user": 0.356,
+     "small": false
+    },
+    "coding": {
+     "used": 1493,
+     "new": 48,
+     "kept": 782,
+     "keep": 0.5238,
+     "keep_range": [
+      0.499,
+      0.5486
+     ],
+     "stay": 25.1,
+     "stay_range": [
+      18.4,
+      32.4
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.032,
+     "small": false
+    },
+    "evals": {
+     "used": 278,
+     "new": 121,
+     "kept": 92,
+     "keep": 0.3309,
+     "keep_range": [
+      0.2746,
+      0.3877
+     ],
+     "stay": 40.0,
+     "stay_range": [
+      30.7,
+      49.8
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.435,
+     "small": false
+    },
+    "memory": {
+     "used": 111,
+     "new": 113,
+     "kept": 25,
+     "keep": 0.2252,
+     "keep_range": [
+      0.15,
+      0.3
+     ],
+     "stay": 25.5,
+     "stay_range": [
+      16.0,
+      35.9
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 1.018,
+     "small": false
+    },
+    "nocode": {
+     "used": 341,
+     "new": 69,
+     "kept": 89,
+     "keep": 0.261,
+     "keep_range": [
+      0.213,
+      0.3072
+     ],
+     "stay": 18.0,
+     "stay_range": [
+      13.0,
+      23.2
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.202,
+     "small": false
+    }
+   }
+  },
+  "sometimes": {
+   "people": 7340,
+   "order": [
+    "coding",
+    "agents",
+    "automation",
+    "evals",
+    "nocode",
+    "memory"
+   ],
+   "skills": {
+    "agents": {
+     "used": 633,
+     "new": 228,
+     "kept": 204,
+     "keep": 0.3223,
+     "keep_range": [
+      0.2861,
+      0.3607
+     ],
+     "stay": 73.5,
+     "stay_range": [
+      61.9,
+      86.2
+     ],
+     "wins": 0.0305,
+     "hopefuls_per_user": 0.36,
+     "small": false
+    },
+    "automation": {
+     "used": 668,
+     "new": 192,
+     "kept": 222,
+     "keep": 0.3323,
+     "keep_range": [
+      0.2971,
+      0.3684
+     ],
+     "stay": 63.8,
+     "stay_range": [
+      52.9,
+      75.5
+     ],
+     "wins": 0.001,
+     "hopefuls_per_user": 0.287,
+     "small": false
+    },
+    "coding": {
+     "used": 2072,
+     "new": 193,
+     "kept": 945,
+     "keep": 0.4561,
+     "keep_range": [
+      0.435,
+      0.4774
+     ],
+     "stay": 88.0,
+     "stay_range": [
+      75.8,
+      101.0
+     ],
+     "wins": 0.9685,
+     "hopefuls_per_user": 0.093,
+     "small": false
+    },
+    "evals": {
+     "used": 282,
+     "new": 147,
+     "kept": 73,
+     "keep": 0.2589,
+     "keep_range": [
+      0.2082,
+      0.3086
+     ],
+     "stay": 38.1,
+     "stay_range": [
+      28.7,
+      48.2
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.521,
+     "small": false
+    },
+    "memory": {
+     "used": 164,
+     "new": 123,
+     "kept": 27,
+     "keep": 0.1646,
+     "keep_range": [
+      0.1083,
+      0.2216
+     ],
+     "stay": 20.2,
+     "stay_range": [
+      12.7,
+      28.3
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.75,
+     "small": false
+    },
+    "nocode": {
+     "used": 380,
+     "new": 110,
+     "kept": 82,
+     "keep": 0.2158,
+     "keep_range": [
+      0.1779,
+      0.2587
+     ],
+     "stay": 23.7,
+     "stay_range": [
+      17.8,
+      30.4
+     ],
+     "wins": 0.0,
+     "hopefuls_per_user": 0.289,
+     "small": false
+    }
+   }
+  }
+ },
+ "with_box_tickers": {
+  "people": 30903,
+  "order": [
+   "agents",
+   "automation",
+   "coding",
+   "evals",
+   "memory",
+   "nocode"
+  ],
+  "skills": {
+   "agents": {
+    "used": 3336,
+    "new": 1064,
+    "kept": 1103,
+    "keep": 0.3306,
+    "keep_range": [
+     0.3147,
+     0.3469
+    ],
+    "stay": 351.8,
+    "stay_range": [
+     325.7,
+     379.1
+    ],
+    "wins": 0.964,
+    "hopefuls_per_user": 0.319,
+    "small": false
+   },
+   "automation": {
+    "used": 3261,
+    "new": 912,
+    "kept": 1149,
+    "keep": 0.3523,
+    "keep_range": [
+     0.3363,
+     0.3685
+    ],
+    "stay": 321.3,
+    "stay_range": [
+     296.6,
+     347.1
+    ],
+    "wins": 0.036,
+    "hopefuls_per_user": 0.28,
+    "small": false
+   },
+   "coding": {
+    "used": 11739,
+    "new": 516,
+    "kept": 5862,
+    "keep": 0.4994,
+    "keep_range": [
+     0.4905,
+     0.508
+    ],
+    "stay": 257.7,
+    "stay_range": [
+     235.9,
+     280.6
+    ],
+    "wins": 0.0,
+    "hopefuls_per_user": 0.044,
+    "small": false
+   },
+   "evals": {
+    "used": 1570,
+    "new": 707,
+    "kept": 476,
+    "keep": 0.3032,
+    "keep_range": [
+     0.2807,
+     0.3262
+    ],
+    "stay": 214.4,
+    "stay_range": [
+     192.7,
+     237.9
+    ],
+    "wins": 0.0,
+    "hopefuls_per_user": 0.45,
+    "small": false
+   },
+   "memory": {
+    "used": 599,
+    "new": 793,
+    "kept": 125,
+    "keep": 0.2087,
+    "keep_range": [
+     0.1781,
+     0.2417
+    ],
+    "stay": 165.5,
+    "stay_range": [
+     139.3,
+     196.4
+    ],
+    "wins": 0.0,
+    "hopefuls_per_user": 1.324,
+    "small": false
+   },
+   "nocode": {
+    "used": 1782,
+    "new": 437,
+    "kept": 330,
+    "keep": 0.1852,
+    "keep_range": [
+     0.1674,
+     0.2034
+    ],
+    "stay": 80.9,
+    "stay_range": [
+     70.2,
+     92.1
+    ],
+    "wins": 0.0,
+    "hopefuls_per_user": 0.245,
+    "small": false
+   }
+  }
+ },
+ "tipping_point": 0.3098,
+ "winner_by_box_ticker_rule": {
+  "50%": "agents",
+  "80%": "agents",
+  "100%": "agents"
+ },
+ "test_people_per_page": 2213,
+ "first_lesson": [
+  "LangChain",
+  "OpenAI Agents SDK",
+  "LangGraph"
+ ]
+}
