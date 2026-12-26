@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hot Air: which AI skill should you teach next?</title>
+<meta name="description" content="Six balloons, six AI skills, 30,903 real survey answers. Launch one and see if learners would stay.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Shrikhand&display=swap">
+<style>
+:root{--ink:#2b1733;--cream:#fff8ec;--red:#d8342b;--sun:#ffb627}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 Figtree,"Segoe UI",system-ui,sans-serif}
+h1,h2,.big{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid #1b5fd1;outline-offset:3px}
+#stage{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#e9b48c}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;gap:16px}
+header b{font:400 1.45rem Shrikhand,Georgia,serif}
+header nav{display:flex;gap:20px;font-weight:600;font-size:.95rem}
+header a{text-decoration:none;padding:6px 0}
+header a:hover{text-decoration:underline}
+#intro{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(56px,9svh,96px) 20px 0;transition:opacity .5s,transform .5s}
+#intro p{margin:0}
+#intro .src{font-weight:600;font-size:.98rem}
+#intro h1{font-size:clamp(4.4rem,min(15vw,23svh),12rem);color:var(--red);line-height:.95;margin:.02em 0 .06em}
+#intro .job{max-width:31em;font-size:clamp(1.05rem,1.6vw,1.28rem);font-weight:600;line-height:1.4;text-wrap:balance}
+.go{background:var(--ink);color:#fff;font-weight:800;font-size:1.12rem;padding:14px 30px;border-radius:40px;transition:transform .15s,background .15s}
+.go:hover{transform:translateY(-2px);background:#472654}
+.go:disabled{background:#9d8fa3;transform:none;cursor:default}
+#intro .row{display:flex;gap:22px;align-items:center;margin-top:18px;flex-wrap:wrap;justify-content:center}
+#intro .row a{font-weight:600}
+.play #intro{opacity:0;transform:translateY(-30px);visibility:hidden;transition:opacity .4s,transform .4s,visibility 0s .4s}
+#dock{position:absolute;z-index:4;left:50%;bottom:16px;width:min(1080px,calc(100% - 24px));background:var(--cream);border-radius:22px;padding:16px 20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.play #dock{transform:translate(-50%,0);visibility:visible;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fly #dock{transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .4s,visibility 0s .4s}
+#dock .ask{font-weight:800;font-size:1.15rem;margin:0 0 10px}
+.pick{display:flex;gap:8px;align-items:stretch}
+.pick button{flex:1;background:#f1e4d3;border-radius:14px;padding:10px 8px;font-weight:600;font-size:.96rem;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;transition:background .15s}
+.pick button:hover{background:#e8d6bf}
+.pick i{width:22px;height:26px;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:var(--c)}
+.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
+#go2{flex:0 0 auto;align-self:center;margin-left:8px}
+#res{display:none;grid-template-columns:auto 1fr auto;gap:6px 26px;align-items:center}
+.done #res{display:grid}.done #ask{display:none}
+#num{font-size:clamp(3.4rem,7vw,5.4rem);color:var(--c)}
+#res h2{font-size:1.65rem}
+#res p{margin:4px 0 0}
+#res .b{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}
+#res .go{font-size:1rem;padding:11px 22px}
+.alt{background:none;font-weight:600;text-decoration:underline;padding:4px}
+.who{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #e6d5c3;padding-top:10px;margin-top:6px;font-size:.95rem}
+.who button{background:#f1e4d3;border-radius:20px;padding:6px 14px;font-weight:600}
+.who button:hover{background:#e8d6bf}
+.who button[aria-pressed=true]{background:var(--ink);color:#fff}
+#say{position:absolute;z-index:3;top:60px;left:0;right:0;text-align:center;font:400 clamp(1.5rem,3.1vw,2.5rem)/1.1 Shrikhand,Georgia,serif;padding:0 20px;opacity:0;transition:opacity .35s;pointer-events:none;text-wrap:balance}
+.fly #say{opacity:1}
+.tag{position:absolute;z-index:2;left:0;top:0;text-align:center;font-weight:800;font-size:.98rem;line-height:1.15;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
+.play .tag{opacity:1}
+.tag b{display:block;font-size:1.5rem;margin-bottom:3px;margin-bottom:3px;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.tag:not(.n) b{display:none}
+.tag.me span{background:var(--ink);color:#fff;border-radius:12px;padding:2px 10px}
+#story section{position:relative;padding:clamp(64px,10vw,120px) 24px clamp(80px,11vw,136px);--bg:var(--cream);background:var(--bg)}
+#story section::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(100% - 1px);height:26px;background:radial-gradient(circle at 26px 0,var(--bg) 25.5px,transparent 26px) 0 0/52px 26px repeat-x}
+#story section:last-of-type::after{display:none}
+.in{max-width:960px;margin:auto}
+#story h2{font-size:clamp(2.3rem,5.8vw,4.5rem);max-width:15em}
+#story .in>p{font-size:1.18rem;max-width:36em;margin:1em 0 0}
+.bars{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.bars li{display:grid;grid-template-columns:11.5em 1fr;gap:14px;align-items:center;font-weight:600}
+.bars div{display:flex;align-items:center;gap:12px}
+.bars i{height:34px;border-radius:0 17px 17px 0;background:var(--c);min-width:3px}
+.bars b{font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dark{--bg:var(--ink)!important;color:#fff}.mem{--bg:#7a3fa1!important;color:#fff}.sunny{--bg:var(--sun)!important}.call{--bg:#c62a22!important;color:#fff}
+.flips{display:grid;gap:0;margin:32px 0 0;padding:0;list-style:none}
+.flips li{display:grid;grid-template-columns:1fr 1.2fr auto;gap:16px;padding:14px 0;border-top:2px solid #2b173333;font-size:1.15rem;align-items:baseline}
+.flips b{font:400 1.6rem/1.1 Shrikhand,Georgia,serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+.two .big{font-size:clamp(2.6rem,6vw,4.3rem);white-space:nowrap}
+.two p{margin:.5em 0 0}
+.calls{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:26px}
+.calls li{display:grid;grid-template-columns:8.4rem 1fr;gap:18px}
+.calls .big{font-size:2.1rem;color:#ffd98a}
+.calls h3{margin:0;font-size:1.4rem;line-height:1.25}
+.calls p{margin:.3em 0 0;max-width:38em}
+#more{background:var(--cream);padding:56px 24px 70px}
+#more .row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:0 0 34px}
+#more a{font-weight:600}
+#more .go{text-decoration:none}
+#more p{max-width:44em}
+.no #gl,.no .tag{display:none}
+@media(max-width:760px){
+header{padding:10px 16px}header nav{gap:14px;font-size:.9rem}header nav a:nth-child(n+3){display:none}
+#dock{padding:13px 13px;bottom:10px}
+.pick{flex-wrap:wrap;gap:7px}.pick button{flex:1 1 30%;padding:8px 4px;font-size:.88rem;gap:5px}.pick i{width:16px;height:19px}
+#go2{flex:1 1 100%;margin:3px 0 0;padding:12px}
+#dock .ask{font-size:1.03rem;margin-bottom:8px}
+#res{grid-template-columns:auto 1fr;gap:6px 14px}#res .b{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}#res h2{font-size:1.3rem}#res p{font-size:.95rem;line-height:1.35}
+.who{gap:6px;font-size:.88rem;padding-top:9px;margin-top:3px}.who span{width:100%}.who button{padding:5px 10px}
+.tag{font-size:.74rem}.tag b{font-size:1.05rem}.tag.me span{padding:2px 5px}
+.bars li{grid-template-columns:1fr;gap:3px}.bars i{height:26px}
+.flips li{grid-template-columns:1fr auto;gap:2px 12px}.flips li span:first-child{grid-column:1/-1}
+.two{grid-template-columns:1fr;gap:26px}
+.calls li{grid-template-columns:1fr;gap:4px}
+}
+@media(max-height:680px) and (min-width:761px){#intro{padding-top:46px}#intro .job{font-size:1.02rem}#intro .row{margin-top:12px}.go{padding:11px 26px}#dock{padding:11px 18px;bottom:10px}#num{font-size:3.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+<canvas id="gl" role="img" aria-label="Six hot-air balloons on a river field at sunrise, one for each AI skill"></canvas>
+<header><b>Hot Air</b><nav><a href="#story">The story</a><a href="evidence.html">All numbers</a><a href="https://github.com/harshpaswanpro/hot-air/blob/main/memo.md">Memo</a><a href="https://github.com/harshpaswanpro/hot-air">Code</a></nav></header>
+<div id="intro">
+<p class="src">30,903 real survey answers, 2026</p>
+<h1>Hot Air</h1>
+<p class="job">You run a learning company and can teach one new AI skill. Launch the balloon you believe in, and see if learners would stay.</p>
+<div class="row"><button class="go" id="play">Pick a balloon</button><a href="#call">Skip to the answer</a></div>
+</div>
+<div id="say" aria-live="polite"></div>
+<div id="dock">
+<div id="ask"><p class="ask">Which skill will you teach?</p><div class="pick" id="pick"></div></div>
+<div id="res" aria-live="polite"><div class="big" id="num"></div><div><h2 id="ver"></h2><p id="why"></p></div><div class="b"><button class="go" id="best"></button><button class="alt" id="again">Pick again</button></div><div class="who" id="who"><span>Now fly it for</span></div></div>
+</div>
+</div>
+<div id="story">
+<section><div class="in"><h2>AI agents have the longest queue.</h2><p>People who have never used a tool of this kind, but want to in the next six months.</p><ul class="bars" id="c1"></ul></div></section>
+<section class="dark"><div class="in"><h2>Wanting it is easy. Staying is not.</h2><p>Of the people who already used one, how many want to carry on. Coding assistants keep half their users. Every other skill loses more than six in ten.</p><ul class="bars" id="c2"></ul></div></section>
+<section class="mem"><div class="in"><h2>AI memory is the hot air.</h2><p id="memp"></p><ul class="bars" id="c3"></ul></div></section>
+<section class="sunny"><div class="in"><h2>Ask students, and the answer flips.</h2><p>The skill that comes first for each crowd, and how often it stayed first in 2,000 repeat samples.</p><ul class="flips" id="c4"></ul></div></section>
+<section><div class="in"><h2 id="tickh"></h2><p>They marked nearly every tool in a list, which says nothing about what they want. Leaving them out keeps agents in first place, but it deflates memory.</p><div class="two" id="c5"></div></div></section>
+<section class="call" id="call"><div class="in"><h2>Teach people to build an AI agent.</h2><ol class="calls" id="c6"></ol></div></section>
+</div>
+<div id="more"><div class="in"><div class="row"><a class="go" href="#stage" id="top">Fly again</a><a href="https://github.com/harshpaswanpro/hot-air/blob/main/memo.md">Read the 2-page memo</a><a href="evidence.html">See every number</a><a href="https://github.com/harshpaswanpro/hot-air">Get the code</a></div>
+<p><b>What this can't tell you.</b> These are people who answer a Stack Overflow survey, mostly working developers. Wanting a skill is not the same as paying for a course. "Likely stayers" multiplies first-timers by the share of past users who want to carry on, so use it to rank skills, not to forecast sign-ups.</p>
+<p>Data: <a href="https://survey.stackoverflow.co/2026">Stack Overflow Developer Survey 2026</a>, ODbL 1.0. Made by Harsh Paswan with AI assistance. Not linked to Stack Overflow.</p></div></div>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),K=['nocode','automation','agents','coding','evals','memory'];
+const NAME={agents:'AI agents',automation:'Workflow automation',coding:'Coding assistants',evals:'Testing AI',memory:'AI memory',nocode:'No-code builders'},
+SHORT={agents:'Agents',automation:'Automation',coding:'Coding',evals:'Testing',memory:'Memory',nocode:'No-code'},
+COL={agents:'#d8342b',automation:'#e89a0c',coding:'#0e7c7b',evals:'#2f6fc4',memory:'#8a4fb0',nocode:'#5f8f2f'},
+CROWD={all:'Everyone',india:'India',students:'Students',course:'Course takers',sometimes:'Occasional coders'},
+pc=x=>Math.round(x*100)+'%',nf=x=>Math.round(x).toLocaleString('en-IN'),A=D.crowds.all.skills,ORD=['1st','2nd','3rd','4th','5th','6th'];
+/* ---------- story ---------- */
+const bars=(id,val,txt,col)=>{const o=Object.keys(A).sort((a,b)=>val(A[b])-val(A[a])),m=val(A[o[0]]);$(id).innerHTML=o.map(k=>`<li><span>${NAME[k]}</span><div><i style="--c:${col?col(k):COL[k]};width:${72*val(A[k])/m}%"></i><b>${txt(A[k])}</b></div></li>`).join('')};
+bars('#c1',x=>x.new,x=>nf(x.new));
+bars('#c2',x=>x.keep,x=>pc(x.keep),k=>k=='coding'?'#4fd1c5':'#a48bb0');
+bars('#c3',x=>x.hopefuls_per_user,x=>x.hopefuls_per_user.toFixed(2),k=>k=='memory'?'#ffd98a':'#b98fd2');
+$('#memp').textContent=`It has the most hopefuls for each person who has actually used it: ${A.memory.hopefuls_per_user.toFixed(2)}. Yet only ${pc(A.memory.keep)} of those users want to carry on.`;
+$('#c4').innerHTML=Object.keys(CROWD).map(c=>{const r=D.crowds[c],k=r.order[0];return `<li><span>${CROWD[c]} <small>(${nf(r.people)})</small></span><b>${NAME[k]}</b><span>${pc(r.skills[k].wins)}</span></li>`}).join('');
+$('#tickh').textContent=`${D.ticked} people ticked almost everything.`;
+$('#c5').innerHTML=['memory','agents'].map(k=>{const a=D.raw.skills[k].new,b=A[k].new;return `<div><div class="big" style="color:${COL[k]}">${nf(a)} → ${nf(b)}</div><p>people who want to try ${NAME[k]}, before and after. That is ${pc((a-b)/a)} fewer.</p></div>`}).join('');
+$('#c6').innerHTML=[['First',`Launch an agents course`,`${nf(A.agents.new)} first-timers want in and ${pc(A.agents.keep)} of past users carry on, so about ${nf(A.agents.stay)} likely stayers. Newcomers ask for ${D.tools[0]} most, so start there.`],
+['Next','Run automation for students',`It leads among students in ${pc(D.crowds.students.skills.automation.wins)} of repeat samples. With everyone, it would overtake agents if fewer than ${pc(D.tip)} of agent users carried on.`],
+['Don\'t','Sell memory as its own course',`It sounds bigger than it is. Teach it as one lesson inside the agents course.`],
+['Test it','Put up two sign-up pages first',`Agents against automation. If about 5% of visitors sign up today (my assumption), ${nf(D.test)} visitors a page can show a real 2-point difference.`]].map(x=>`<li><div class="big">${x[0]}</div><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join('');
+/* ---------- game ---------- */
+let sel=-1,crowd='all',mode='ready',t0=0,pub=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,body=$('#stage'),R=()=>D.crowds[crowd];
+$('#pick').innerHTML=K.map((k,i)=>`<button data-i="${i}" aria-pressed="false" style="--c:${COL[k]}"><i></i>${NAME[k]}</button>`).join('')+'<button class="go" id="go2" disabled style="display:block">Launch</button>';
+$('#who').insertAdjacentHTML('beforeend',Object.keys(CROWD).map(c=>`<button data-c="${c}" aria-pressed="${c=='all'}">${CROWD[c]}</button>`).join(''));
+const tags=K.map(k=>{const e=document.createElement('div');e.className='tag';e.innerHTML=`<b></b><span>${SHORT[k]}</span>`;body.append(e);return e});
+function pick(i){if(mode=='up'||mode=='down')return;sel=i;document.querySelectorAll('#pick [data-i]').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));tags.forEach((e,j)=>e.classList.toggle('me',j==i));$('#go2').disabled=false}
+function set(m){mode=m;t0=now;body.classList.toggle('fly',m=='up'||m=='down');body.classList.toggle('done',m=='done');tags.forEach(e=>e.classList.toggle('n',m!='ready'))}
+function launch(){if(sel<0)return;now=performance.now()/1e3;set('up');$('#say').textContent='Up: people who want to try it';if(still){H.fill(0);K.forEach((k,i)=>H[i]=R().skills[k].stay);finish()}}
+function finish(){const r=R(),k=K[sel],x=r.skills[k],p=r.order.indexOf(k),b=r.order[0];set('done');
+$('#dock').style.setProperty('--c',COL[k]);$('#num').textContent=nf(x.stay);
+$('#ver').textContent=p==0?`${NAME[k]} ${/s$/.test(NAME[k])?"fly":"flies"} highest.`:k=='memory'?'Mostly hot air.':p==1?'Close. It comes 2nd.':`It sinks to ${ORD[p]}.`;
+$('#why').textContent=`likely stayers. ${nf(x.new)} people want to try this, but only ${pc(x.keep)} of past users want to carry on.${x.small?' Few past users here, so treat it as a hint.':''}`;
+$('#best').textContent=p==0?'See the story':'Show the best pick';$('#best').onclick=()=>{if(p==0)$('#story').scrollIntoView();else{pick(K.indexOf(b));finish()}}}
+$('#pick').onclick=e=>{const b=e.target.closest('[data-i]');if(b)pick(+b.dataset.i)};
+$('#go2').onclick=launch;$('#play').onclick=()=>{body.classList.add('play');setTimeout(()=>$('#pick button').focus({preventScroll:true}),450)};
+$('#again').onclick=()=>{set('ready');$('#pick button').focus({preventScroll:true})};
+$('#who').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;crowd=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x==b));launch()};
+$('#top').onclick=()=>{body.classList.add('play');set('ready')};
+/* ---------- scene ---------- */
+const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+let now=performance.now()/1e3,H=new Float32Array(6),PK=new Float32Array(6);
+if(!gl)body.classList.add('no');
+const SUN=(v=>{const l=Math.hypot(...v);return v.map(x=>x/l)})([-.56,.235,-.70]);
+const GL=`#version 300 es
+precision highp float;precision highp sampler2DShadow;
+uniform mat4 uVP,uSM;uniform vec3 uE;uniform float uT;uniform vec4 uB[6];uniform highp sampler2DShadow uS;
+const vec3 S=vec3(${SUN.map(x=>x.toFixed(5))});const vec3 SC=vec3(1.,.70,.42)*4.1;const vec3 AM=vec3(.46,.52,.68)*.78;
+float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.52;}return s*1.09;}
+vec3 hor(vec3 d){float s=max(dot(normalize(d.xz),normalize(S.xz)),0.);return mix(vec3(1.02,.66,.56),vec3(1.95,.98,.42),s*s*s);}
+vec3 sky(vec3 d){float y=max(d.y,0.);vec3 c=mix(hor(d),vec3(1.04,.80,.78),smoothstep(0.,.15,y));c=mix(c,vec3(.20,.52,1.02),smoothstep(.07,.46,y));
+ float s=max(dot(d,S),0.);c+=vec3(1.,.62,.3)*(pow(s,9.)*.38+pow(s,90.)*.8+pow(s,2600.)*14.);
+ vec2 q=d.xz/(y+.10);float k=smoothstep(.50,.86,fb(q*vec2(.55,1.5)+vec2(3.+uT*.004,1.)))*smoothstep(.03,.2,y);c=mix(c,vec3(1.18,.86,.70)+vec3(.4,.2,.08)*pow(s,4.),k*.62);return c;}
+vec3 fog(vec3 c,vec3 p){vec3 v=p-uE;float l=length(v);float f=1.-exp(-max(l-length(uE)*.95,0.)*.0011);float m=exp(-max(p.y+1.,0.)*.11)*smoothstep(0.,230.,l-length(uE)*.95)*(.45+.75*n2(p.xz*.02+uT*.01));vec3 d=v/l;d.y=max(d.y,.0);vec3 g=hor(d)*vec3(.98,.98,1.02);return mix(c,g,clamp(f+m*.5,0.,.95));}
+float shd(vec3 p,float b){vec4 q=uSM*vec4(p,1.);vec3 u=q.xyz*.5+.5;if(any(greaterThan(abs(q.xy),vec2(.99)))||u.z>1.)return 1.;float s=0.;for(int i=0;i<4;i++)s+=texture(uS,vec3(u.xy+(vec2(i&1,i>>1)-.5)/2048.*1.7,u.z-b));return s*.25;}
+float bsh(vec3 p){float s=1.;for(int i=0;i<6;i++){vec3 c=uB[i].xyz+vec3(0,12.6,0)-p;float t=dot(c,S);float d=length(c-S*t);s*=t>0.?mix(1.,smoothstep(5.6,8.2+t*.02,d),.82):1.;}return s;}
+vec3 tone(vec3 x){x*=.62;x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);x=pow(clamp(x,0.,1.),vec3(1./2.2));float l=dot(x,vec3(.3,.59,.11));x=mix(vec3(l),x,1.22);return clamp(mix(x,x*x*(3.-2.*x),.38),0.,1.);}
+`;
+const V0=GL+'const vec2 P[3]=vec2[3](vec2(-1,-1),vec2(3,-1),vec2(-1,3));uniform mat4 uI;out vec3 d;void main(){vec2 p=P[gl_VertexID];gl_Position=vec4(p,.99999,1);vec4 a=uI*vec4(p,1,1);d=a.xyz/a.w-uE;}';
+const F0=GL+'in vec3 d;out vec4 o;void main(){vec3 v=normalize(d);o=vec4(tone(sky(v)),1);}';
+const V1=GL+'layout(location=0)in vec3 p;layout(location=1)in vec3 n;out vec3 w,N;void main(){w=p;N=n;gl_Position=uVP*vec4(p,1);}';
+const F1=GL+`in vec3 w,N;uniform float uP;out vec4 o;void main(){if(uP>.5){o=vec4(1);return;}
+ vec3 n=normalize(N);float l=distance(w,uE),a=fb(w.xz*.05),b=fb(w.xz*.42),c=n2(w.xz*3.1)*.6+n2(w.xz*7.7)*.4;float near=exp(-l*.012);
+ vec3 g=mix(vec3(.070,.140,.030),vec3(.20,.22,.065),smoothstep(.3,.7,a*.6+b*.4));g*=.72+.55*mix(.5,c,near);
+ vec3 r=mix(vec3(.36,.27,.19),vec3(.50,.40,.30),b)*(.75+.5*n2(w.xz*1.3));float st=smoothstep(.90,.72,n.y+(b-.5)*.22);vec3 k=mix(g,r,st);
+ k=mix(vec3(.30,.225,.15)*(.7+.5*b),k,smoothstep(-1.5,-.3,w.y+b*.5));
+ float path=smoothstep(2.4,1.2,abs(w.z-24.-5.*sin(w.x*.035))+b*1.6);k=mix(k,vec3(.40,.29,.19)*(.8+.4*c),path*.75);
+ n=normalize(n+vec3(b-.5,0,c-.5)*.35*near+vec3(b-a,0,a-b)*.3);
+ float s=shd(w,.0012)*bsh(w);vec3 x=k*(SC*max(dot(n,S),0.)*s*1.35+AM*(.55+.45*n.y));x+=k*vec3(.5,.35,.1)*pow(max(dot(normalize(w-uE),S),0.),3.)*s*.6;o=vec4(tone(fog(x,w)),1);}`;
+const V2=GL+`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 t;layout(location=3)in vec4 i;layout(location=4)in vec4 j;out vec3 w,N,L;out vec2 u;flat out vec2 m;
+ void main(){vec3 q=p*vec3(i.w,i.w*j.z,i.w);float c=cos(j.x),s=sin(j.x);mat3 r=mat3(c,0,-s,0,1,0,s,0,c);L=q;q=r*q;if(j.w>.5&&j.w<3.5||j.w>4.5){float k=clamp(p.y,0.,1.)*.12;q.x+=k*sin(uT*1.3+i.x*.3+p.y*2.)*(j.w>4.5?.6:1.);}w=q+i.xyz;N=r*(n/vec3(1,j.z,1));u=t;m=vec2(j.w,j.y);gl_Position=uVP*vec4(w,1);}`;
+const F2=GL+`in vec3 w,N,L;in vec2 u;flat in vec2 m;uniform float uP;out vec4 o;void main(){
+ if(m.x>.5&&m.x<1.5){vec2 q=u*2.-1.;float a=atan(q.y,q.x);if(length(q)>.62+.36*sin(a*5.+m.y*40.+u.x*3.))discard;}
+ if(m.x>2.5&&m.x<3.5){float x=abs(u.x-.5)*2.;if(x>.10&&(fract(u.y*17.-x*.9)>.64||x>sin(clamp(u.y,0.,1.)*2.9+.22)))discard;}
+ if(uP>.5){o=vec4(1);return;}
+ vec3 n=normalize(N),v=normalize(uE-w),k;float tr=0.,ao=1.;
+ if(m.x<.5){float a=fb(w.xz*.55+w.y*.7),b=n2(w.xy*4.+w.z*3.);k=mix(vec3(.40,.29,.21),vec3(.63,.49,.37),a)*(.78+.4*b);k=mix(k,vec3(.20,.17,.14),smoothstep(.55,.75,fb(vec2(w.x*.9+w.z*.7,w.y*.16+m.y*9.)))*.55);n=normalize(n+(vec3(a,b,n2(w.zy*2.))-.5)*.55);ao=.55+.45*smoothstep(-.6,.8,L.y);}
+ else if(m.x<1.5){n=normalize(N+(vec3(h2(u+m.y),h2(u.yx+m.y),.5)-.5)*.4);k=mix(vec3(.055,.105,.022),vec3(.16,.19,.045),fract(m.y*7.3))*(.6+.6*fract(u.x*3.+m.y*31.));tr=.8;ao=.45+.55*smoothstep(-.2,1.,N.y*.6+.4);}
+ else if(m.x<2.5){k=vec3(.22,.155,.10)*(.65+.5*step(.3,fract(w.y*2.6)));}
+ else if(m.x<3.5){k=mix(vec3(.085,.13,.025),vec3(.23,.21,.06),u.y*u.y);tr=.9;if(!gl_FrontFacing)n=-n;}
+ else if(m.x<4.5){k=mix(vec3(.62,.48,.33),vec3(.44,.33,.23),fb(w.xy*.4+w.z*.3))*(.75+.4*n2(w.xy*2.5+w.z));}
+ else{k=mix(vec3(.06,.12,.022),vec3(.27,.30,.09),u.y*(.4+.6*fract(m.y*5.)));tr=1.;n=vec3(0,1,0);}
+ float s=shd(w,.0016);if(m.x>4.5)s*=bsh(w);float d=dot(n,S);vec3 x=k*(SC*(max(d,0.)*(1.-tr*.35)+tr*(.18+.5*max(-d,0.)))*s+AM*(.6+.4*n.y)*ao);
+ x+=k*tr*vec3(1.4,.9,.3)*pow(max(dot(-v,S),0.),4.)*s;o=vec4(tone(fog(x,w)),1);}`;
+const V3=GL+`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec2 t;uniform vec4 uO;uniform vec4 uQ;out vec3 w,N,L;out vec2 u;
+ void main(){vec3 q=p,m=n;float a=uQ.x,c=cos(a),s=sin(a);q.xz=mat2(c,s,-s,c)*q.xz;m.xz=mat2(c,s,-s,c)*m.xz;float b=uQ.y;q.y-=3.;q.xy=mat2(cos(b),sin(b),-sin(b),cos(b))*q.xy;m.xy=mat2(cos(b),sin(b),-sin(b),cos(b))*m.xy;q.y+=3.;w=q+uO.xyz;L=p;N=m;u=t;gl_Position=uVP*vec4(w,1);}`;
+const F3=GL+`in vec3 w,N,L;in vec2 u;uniform vec4 uO,uQ;uniform float uM,uG;out vec4 o;
+ vec3 pat(float id,float g,float v,float x){vec3 cr=vec3(.90,.80,.62);float gi=floor(g);
+  if(id<.5){vec3 a=vec3(.17,.33,.045);return mod(gi,3.)<.5?cr:(v>.80?vec3(.08,.20,.03):a);}
+  if(id<1.5){return mod(gi,2.)<.5?vec3(.90,.40,.012):(v>.45&&v<.60?vec3(.62,.10,.02):vec3(.93,.60,.045));}
+  if(id<2.5){float z=v*9.+abs(fract(g*.5)-.5)*2.4;float b=floor(z);vec3 a=vec3(.66,.030,.020);return b==4.||b==6.?cr:(b==5.?vec3(.90,.42,.03):a);}
+  if(id<3.5){float b=floor(v*11.);vec3 a=vec3(.008,.21,.21);return b==4.||b==8.?cr:(b>4.&&b<8.&&mod(gi,4.)<1.5?vec3(.02,.42,.38):a);}
+  if(id<4.5){float b=floor(v*13.);vec3 a=vec3(.03,.16,.56);return b>3.&&b<9.&&mod(gi+b,2.)<.5?vec3(.84,.86,.88):a;}
+  float q=fract((g/24.)*3.+v*1.5);return q<.34?vec3(.70,.48,.80):(q<.40?cr:vec3(.25,.075,.42));}
+ void main(){vec3 n=normalize(N),v=normalize(uE-w);bool ins=dot(n,v)<0.;vec3 x;float hz=1.;
+ if(uM<.5){float g=u.x*24.,f=fract(g),e=min(f,1.-f);vec3 k=pat(uO.w,g,u.y,f);float r=u.y*20.,fr=fract(r),er=min(fr,1.-fr),wd=fwidth(g),wr=fwidth(r);
+  float sm=1.-.38*(1.-smoothstep(.018,.03+wd,e))-.13*(1.-smoothstep(.02,.05+wr,er));
+  float wk=(n2(vec2(g*3.,u.y*60.))-.5)*.16*(1.-smoothstep(.2,.9,u.y))+(n2(vec2(g*1.4,u.y*26.))-.5)*.10;n=normalize(n+wk*vec3(1,.4,1));
+  if(ins){x=k*(vec3(.30,.20,.16)+uG*vec3(3.,1.5,.5)*exp(-u.y*3.));}
+  else{float d=dot(n,S);float tl=.42*pow(max(-d*.6+.55,0.),1.2);vec3 T=pow(k,vec3(.82))*1.15;
+   x=k*SC*max(d*.93+.07,0.)*.95+T*SC*vec3(1.,.86,.72)*tl*.62+k*AM*(.85+.35*n.y)+k*vec3(.35,.24,.12)*max(-n.y,0.)*.8;
+   x+=T*uG*vec3(2.6,1.2,.42)*exp(-u.y*3.6);x+=vec3(1.,.8,.6)*pow(1.-max(dot(n,v),0.),4.)*.16;x+=SC*.05*pow(max(dot(reflect(-v,n),S),0.),18.);}
+  x*=sm;}
+ else if(uM<1.5){vec2 q=u*vec2(26.,9.);float a=sin(q.x*3.1416)*sign(sin(q.y*3.1416));float b=.62+.38*a*sin(fract(q.y)*3.1416);vec3 k=mix(vec3(.17,.085,.030),vec3(.50,.29,.12),b);if(u.y>.90||u.y<.06)k=vec3(.13,.055,.025);
+  x=k*(SC*max(dot(n,S),0.)+SC*.05+AM*(.8+.2*n.y)*1.05)+k*uG*vec3(1.6,.8,.3)*step(.5,n.y);}
+ else if(uM<2.5){vec3 k=vec3(.16,.12,.09);x=k*(SC*max(dot(n,S),0.)+AM);}
+ else{vec3 k=vec3(.40,.41,.43);x=k*(SC*max(dot(n,S),0.)+AM)+SC*.5*pow(max(dot(reflect(-v,n),S),0.),30.);}
+ o=vec4(tone(fog(x,w)),1);}`;
+const V4=GL+'uniform vec4 uO;out vec2 u;out vec3 w;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);u=p*2.-1.;vec3 c=normalize(vec3(uE.z-uO.z,0,uO.x-uE.x));w=uO.xyz+c*u.x*uO.w*.42+vec3(0,(u.y+1.)*uO.w,0);gl_Position=uVP*vec4(w,1);}';
+const F4=GL+'in vec2 u;in vec3 w;uniform float uG;out vec4 o;void main(){float y=u.y*.5+.5;float x=u.x+(n2(vec2(y*5.-uT*9.,uT*2.))-.5)*.7*y;float r=(1.-y)*.62*smoothstep(0.,.14,y)+.02;float a=smoothstep(r,r*.15,abs(x))*smoothstep(1.,.5,y);vec3 c=mix(vec3(.35,.55,1.6),vec3(3.2,1.5,.42),smoothstep(.0,.22,y));c=mix(c,vec3(3.6,2.9,1.7),smoothstep(r*.7,0.,abs(x))*smoothstep(.9,.2,y));o=vec4(c*a*uG,0);}';
+const V5=GL+'out vec3 w;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);w=vec3(mix(-900.,900.,p.x),-1.7,mix(-190.,-20.,p.y));gl_Position=uVP*vec4(w,1);}';
+const F5=GL+`in vec3 w;out vec4 o;void main(){vec3 v=normalize(w-uE);float l=distance(w,uE);vec2 q=w.xz*vec2(.35,1.1);float a=fb(q+uT*vec2(.12,.05)),b=fb(q*2.3-uT*vec2(.07,.1)+9.);vec3 n=normalize(vec3((a-.47)*.16,1.,(b-.47)*.22));vec3 r=reflect(v,n);r.y=abs(r.y);
+ vec3 c=sky(r);float hl=smoothstep(.20,.05,r.y+(fb(w.xz*.02)-.5)*.10);c=mix(c,vec3(.24,.20,.14)+hor(r)*.18,hl*.72);float f=.10+.90*pow(1.-max(dot(-v,n),0.),4.);c=mix(vec3(.07,.10,.09),c,clamp(f*1.1,0.,1.));o=vec4(tone(fog(c,w)),1);}`;
+/* maths */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[i*4+j]+=b[i*4+k]*a[k*4+j];return o},
+nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+look=(e,c)=>{const z=nrm(e.map((x,i)=>x-c[i])),x=nrm(crs([0,1,0],z)),y=crs(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dt(x,e),-dt(y,e),-dt(z,e),1])},
+inv=m=>{const a=Array.from({length:4},(_,r)=>[...Array(4)].map((_,c)=>m[c*4+r]).concat([0,1,2,3].map(c=>+(c==r))));for(let i=0;i<4;i++){let p=i;for(let r=i;r<4;r++)if(Math.abs(a[r][i])>Math.abs(a[p][i]))p=r;[a[i],a[p]]=[a[p],a[i]];const d=a[i][i];a[i]=a[i].map(x=>x/d);for(let r=0;r<4;r++)if(r!=i){const f=a[r][i];a[r]=a[r].map((x,c)=>x-f*a[i][c])}}const o=new Float32Array(16);for(let r=0;r<4;r++)for(let c=0;c<4;c++)o[c*4+r]=a[r][c+4];return o},
+ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const hs=(x,y)=>{let h=Math.imul(x|0,374761393)+Math.imul(y|0,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296},
+vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=ss(0,1,x-i),g=ss(0,1,y-j);return mix(mix(hs(i,j),hs(i+1,j),f),mix(hs(i,j+1),hs(i+1,j+1),f),g)},
+fbm=(x,y,o=4)=>{let a=.5,s=0;for(let i=0;i<o;i++){s+=a*vn(x,y);x*=2.03;y*=2.03;a*=.5}return s},
+river=x=>-78+16*Math.sin(x*.011+.6)+5*Math.sin(x*.034);
+function ht(x,z){const d=z-river(x);let h=(fbm(x*.03,z*.03)-.45)*1.1*ss(8,60,Math.hypot(x*.5,z));const far=ss(-22,-150,d),side=ss(85,230,Math.abs(x))*ss(-70,30,-Math.abs(z-20)+60)*.35;
+ const r=1-Math.abs(fbm(x*.0075+4,z*.0075+2,5)*2-1);h+=far*(Math.pow(r,2.2)*58*ss(-40,-420,d)+fbm(x*.03+9,z*.03,4)*11);h+=ss(-420,-1000,d)*Math.pow(fbm(x*.0032+1,z*.0032+7,5),1.6)*330;h+=side*fbm(x*.02,z*.02)*16;
+ return h-ss(17,7,Math.abs(d))*4.2}
+/* geometry */
+const PR={},VA=[];let SMT,SFB,SMM;
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a.replace('[0]','')]=gl.getUniformLocation(p,a)}return{p,u}}
+function mesh(vs,ix,inst){const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vs),gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,2,24]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,32,o)});
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(ix),gl.STATIC_DRAW);const m={a,n:ix.length,c:0};
+ if(inst){gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(inst),gl.STATIC_DRAW);[3,4].forEach((l,k)=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,k*16);gl.vertexAttribDivisor(l,1)});m.c=inst.length/8;VA.push(m)}return m}
+const box=(V,I,x,y,z,a,b,c)=>{for(let f=0;f<6;f++){const s=f%2?1:-1,ax=f>>1,k=V.length/8;for(let q=0;q<4;q++){const p=q&1?1:-1,r=q>>1?1:-1,P=[0,0,0],N=[0,0,0];P[ax]=s;N[ax]=s;P[(ax+1)%3]=p;P[(ax+2)%3]=r;const uv=ax==1?[p,r]:ax==0?[P[2],P[1]]:[P[0],P[1]];V.push(x+P[0]*a,y+P[1]*b,z+P[2]*c,...N,uv[0]*.5+.5,uv[1]*.5+.5)}I.push(k,k+1,k+2,k+1,k+3,k+2)}},
+tube=(V,I,a,b,r,r2=r,n=6)=>{const d=nrm(b.map((x,i)=>x-a[i])),s=nrm(crs(d,Math.abs(d[1])>.9?[1,0,0]:[0,1,0])),t=crs(d,s),k=V.length/8;for(let i=0;i<=n;i++){const q=i/n*6.2832,c=Math.cos(q),w=Math.sin(q),N=s.map((x,j)=>x*c+t[j]*w);V.push(...a.map((x,j)=>x+N[j]*r),...N,i/n,0,...b.map((x,j)=>x+N[j]*r2),...N,i/n,1)}for(let i=0;i<n;i++){const e=k+i*2;I.push(e,e+1,e+2,e+1,e+3,e+2)}},
+grid=(I,k,a,b)=>{for(let i=0;i<a;i++)for(let j=0;j<b;j++){const e=k+i*(b+1)+j;I.push(e,e+1,e+b+1,e+1,e+b+2,e+b+1)}};
+let ter,env,bsk,rop,brn,ST=[];
+function build(){
+ Object.assign(PR,{sky:prog(V0,F0),ter:prog(V1,F1),obj:prog(V2,F2),bal:prog(V3,F3),fla:prog(V4,F4),wat:prog(V5,F5)});
+ {const n=250,V=[],I=[],X=i=>{const t=i/n*2-1;return 760*(.22*t+.78*t*t*t)},Z=j=>{const t=j/n;return 330-430*t-1000*t*t*t};const hh=[];for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)hh.push(ht(X(i),Z(j)));
+ for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const g=(a,b)=>[X(a),hh[a*(n+1)+b],Z(b)],i0=Math.max(i-1,0),i1=Math.min(i+1,n),j0=Math.max(j-1,0),j1=Math.min(j+1,n),dx=g(i1,j).map((x,q)=>x-g(i0,j)[q]),dz=g(i,j1).map((x,q)=>x-g(i,j0)[q]),N=nrm(crs(dx,dz));V.push(...g(i,j),...N.map(x=>N[1]<0?-x:x),0,0)}grid(I,0,n,n);ter=mesh(V,I)}
+ /* boulders, three shapes */
+ for(let q=0;q<3;q++){const V=[],I=[],a=18,b=11;for(let i=0;i<=b;i++)for(let j=0;j<=a;j++){const t=i/b*Math.PI,p=j/a*6.2832,f=(t,p)=>{const d=[Math.sin(t)*Math.cos(p),Math.cos(t),Math.sin(t)*Math.sin(p)],e=1/Math.pow(Math.abs(d[0])**2.7+Math.abs(d[1])**2.7+Math.abs(d[2])**2.7,1/2.7),k=e*(.72+.42*fbm(d[0]*1.5+q*9+3,d[1]*1.5+d[2]*1.1+5,3));return d.map(x=>x*k)},P=f(t,p),N=nrm(crs(f(t,p+.05).map((x,i)=>x-f(t,p-.05)[i]),f(Math.min(t+.05,3.14),p).map((x,i)=>x-f(Math.max(t-.05,.001),p)[i])));V.push(...P,...(i==0?[0,1,0]:i==b?[0,-1,0]:dt(N,P)<0?N.map(x=>-x):N),j/a,i/b)}grid(I,0,b,a);
+ const S=[];const put=(x,z,s,y=0)=>S.push(x,ht(x,z)+y+s*.25,z,s,rnd()*6.28,rnd(),.62+rnd()*.35,0);
+ for(let c=0;c<26;c++){const x=(rnd()-.5)*560,z=river(x)-30-rnd()*rnd()*330,m=2+rnd()*6;for(let e=0;e<7;e++){const s=m*(1-e*.1)*(.5+rnd()*.5);put(x+(rnd()-.5)*m*3.4,z+(rnd()-.5)*m*3,s,e>4?m*.85:0)}}
+ for(let c=0;c<50;c++){const x=(rnd()-.5)*300;put(x,river(x)+(rnd()<.5?1:-1)*(12+rnd()*9),.4+rnd()*1.5)}for(let c=0;c<10;c++){const e=rnd()<.5?-1:1;put(e*(68+rnd()*50),-30+rnd()*50,1.2+rnd()*3.2)}mesh(V,I,S)}
+ /* broadleaf trees */
+ {const V=[],I=[];for(let c=0;c<270;c++){const a=rnd()*6.283,y=rnd()*1.7-.7,r=Math.sqrt(Math.max(0,1-y*y*.75))*(.55+.45*Math.cbrt(rnd())),l=vn(Math.cos(a)*1.7+5,y*2+Math.sin(a)*1.7+5)*.5+.72,P=[Math.cos(a)*r*l*1.25,1.55+y*.74*l,Math.sin(a)*r*l*1.25],N=nrm([P[0],P[1]-1.25,P[2]]),s=.19+rnd()*.14,A=nrm([rnd()-.5,rnd()-.5,rnd()-.5]),B=nrm(crs(A,nrm([rnd()-.5,rnd()-.5,rnd()-.5]))),k=V.length/8;for(let q=0;q<4;q++){const u=q&1,w=q>>1;V.push(...P.map((x,i)=>x+A[i]*s*(u*2-1)+B[i]*s*(w*2-1)),...N,u,w)}I.push(k,k+1,k+2,k+1,k+3,k+2)}
+ const S=[],T=[];for(let c=0;c<230;c++){let x=(rnd()-.5)*620,z=river(x)+(rnd()<.72?-20-rnd()*rnd()*260:15+rnd()*16);if(c<26){x=(c%2?1:-1)*(72+rnd()*110);z=-42+rnd()*70}const s=2.6+rnd()*3.1,y=ht(x,z);if(y<-1)continue;const f=rnd(),o=rnd()*6.28,sy=.85+rnd()*.35;S.push(x,y-.1,z,s,o,f,sy,1);T.push(x,y-.3,z,s,o,f,sy,2)}mesh(V,I,S);const W=[],J=[];tube(W,J,[0,0,0],[.03,.75,.02],.075,.05,7);tube(W,J,[.03,.7,.02],[.35,1.35,.1],.045,.02,5);tube(W,J,[.03,.68,.02],[-.32,1.4,-.12],.042,.02,5);mesh(W,J,T)}
+ /* palms */
+ {const V=[],I=[];for(let f=0;f<17;f++){const a=f*2.399,e=1.15-f*.105,k=V.length/8;for(let i=0;i<=8;i++){const t=i/8,r=t*.42,c=[Math.cos(a)*r*Math.cos(e*.5)*1.2,1+Math.sin(e)*.34*t-.42*t*t,Math.sin(a)*r*Math.cos(e*.5)*1.2],w=.085,sx=-Math.sin(a),sz=Math.cos(a);for(let q=0;q<3;q++){const s=q-1;V.push(c[0]+sx*w*s,c[1]-Math.abs(s)*.035,c[2]+sz*w*s,...nrm([sx*s*.5,1,sz*s*.5]),q/2,t)}}grid(I,k,8,2)}
+ const S=[],T=[];for(let c=0;c<64;c++){let x=(rnd()-.5)*420,z=river(x)+(rnd()<.6?-14-rnd()*40:13+rnd()*10);if(c<12){x=(c%2?1:-1)*(62+rnd()*60);z=-45+rnd()*50}const s=9+rnd()*7,y=ht(x,z);if(y<-1)continue;const o=rnd()*6.28,f=rnd();S.push(x,y,z,s,o,f,1,3);T.push(x,y-.2,z,s,o,f,1,2)}mesh(V,I,S);const W=[],J=[];tube(W,J,[-.05,0,0],[-.02,.5,0],.022,.015,7);tube(W,J,[-.02,.5,0],[0,1,0],.015,.013,7);mesh(W,J,T)}
+ /* temple tower */
+ {const V=[],I=[];box(V,I,0,2.6,0,13.5,2.8,9);for(let i=0;i<10;i++){const s=1-i*.082,y=6.6+i*3.05;box(V,I,0,y,0,11.4*s,1.35,7.2*s);box(V,I,0,y+1.45,0,12.1*s,.18,7.8*s);const n=9-Math.floor(i*.55);for(let q=0;q<n;q++){const x=(q/(n-1)*2-1)*10.6*s;box(V,I,x,y+.1,7.35*s,.52*s,1.15,.38);box(V,I,x,y+2,7.1*s,.36*s,.48,.36)}for(let q=0;q<5;q++)box(V,I,-11.6*s,y+.1,(q/4*2-1)*6.4*s,.35,1.1,.5*s)}
+ {const k=V.length/8,y=37.3;for(let i=0;i<=1;i++)for(let j=0;j<=12;j++){const t=j/12*3.1416;V.push((i*2-1)*3.4,y+Math.sin(t)*2.6,Math.cos(t)*1.9,0,Math.sin(t),Math.cos(t),i,j/12)}grid(I,k,1,12)}for(let q=0;q<7;q++)tube(V,I,[-3+q,39.7,0],[-3+q,41.6,0],.16,.03,6);
+ const x=112,z=-168;mesh(V,I,[x,ht(x,z)-1.5,z,.92,-.38,.3,1,4])}
+ /* grass */
+ {const V=[],I=[];for(let b=0;b<7;b++){const a=rnd()*6.28,x=(rnd()-.5)*.7,z=(rnd()-.5)*.7,h=.6+rnd()*.5,l=(rnd()-.5)*.55,k=V.length/8;V.push(x-Math.cos(a)*.035,0,z-Math.sin(a)*.035,0,1,0,0,0,x+Math.cos(a)*.035,0,z+Math.sin(a)*.035,0,1,0,1,0,x+l,h,z+l*.6,0,1,0,.5,1);I.push(k,k+1,k+2)}
+ const S=[];for(let c=0;c<10000;c++){const x=(rnd()-.5)*190,z=78-Math.pow(rnd(),.8)*130;if(Math.abs(z-24-5*Math.sin(x*.035))<2.4&&rnd()<.93||vn(x*.13,z*.13)<.34)continue;if(z<river(x)+12)continue;S.push(x,ht(x,z)-.03,z,.45+rnd()*.75,rnd()*6.28,rnd(),.7+rnd()*.6,5)}mesh(V,I,S)}
+ /* balloon */
+ {const P=[[3.4,1.35],[4.5,2.0],[6.4,3.75],[8.6,5.55],[10.9,6.85],[12.9,7.3],[14.7,6.95],[16.4,5.75],[17.6,3.9],[18.2,2.0],[18.4,.02]],n=40,m=144,C=t=>{const x=Math.min(t*(P.length-1),P.length-1.0001),i=Math.floor(x),f=x-i,g=k=>P[Math.max(0,Math.min(P.length-1,k))];return[0,1].map(q=>{const[a,b,c,d]=[g(i-1)[q],g(i)[q],g(i+1)[q],g(i+2)[q]];return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f*f*f)})},V=[],I=[];
+ const at=(t,j)=>{const[y,r]=C(t),g=j/m*24,b=Math.sin((g%1)*Math.PI),R=Math.max(r,0)*(.965+.045*Math.sqrt(Math.max(b,0))),a=j/m*6.28319;return[Math.cos(a)*R,y,Math.sin(a)*R]};
+ for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){const t=i/n,p=at(t,j),a=at(Math.min(t+.012,1),j),b=at(Math.max(t-.012,0),j),c=at(t,j+.5),d=at(t,j-.5+(j==0?m:0));let N=nrm(crs(a.map((x,q)=>x-b[q]),c.map((x,q)=>x-d[q])));if(N[0]*p[0]+N[2]*p[2]+N[1]*(p[1]-11)<0)N=N.map(x=>-x);if(i==n)N=[0,1,0];V.push(...p,...N,j/m,t)}grid(I,0,n,m);env=mesh(V,I)}
+ {const V=[],I=[];box(V,I,0,.72,0,1.02,.62,.74);box(V,I,0,1.36,0,1.09,.07,.81);box(V,I,0,.09,0,1.05,.07,.77);bsk=mesh(V,I)}
+ {const V=[],I=[];for(const x of[-1,1])for(const z of[-1,1]){tube(V,I,[x*.95,1.35,z*.68],[x*.5,2.65,z*.4],.045,.045,6);for(const s of[.35,1]){tube(V,I,[x*.5,2.65,z*.4],[x*1.32*Math.sqrt(s),3.45,z*1.32*Math.sqrt(1.35-s)*.8],.016,.016,4)}}rop=mesh(V,I)}
+ {const V=[],I=[];for(const z of[-.4,.4])tube(V,I,[-.5,2.65,z],[.5,2.65,z],.035);for(const x of[-.5,.5])tube(V,I,[x,2.65,-.4],[x,2.65,.4],.035);for(const x of[-.2,.2])tube(V,I,[x,2.5,0],[x,2.85,0],.13,.16,10);brn=mesh(V,I)}
+ SMT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,SMT);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,2048,2048,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,a,b);SFB=gl.createFramebuffer();
+ {const c=[0,0,-55],v=look(c.map((x,i)=>x+SUN[i]*400),c),r=150,n=50,f=750;SMM=mul(new Float32Array([1/r,0,0,0,0,1/r,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1]),v)}
+}
+function use(q,o={}){gl.useProgram(q.p);const u=q.u;gl.uniformMatrix4fv(u.uVP,false,o.vp||VP);u.uSM&&gl.uniformMatrix4fv(u.uSM,false,SMM);u.uE&&gl.uniform3fv(u.uE,EYE);u.uT&&gl.uniform1f(u.uT,o.t??now%1000);u.uB&&gl.uniform4fv(u.uB,BP);if(u.uS){gl.uniform1i(u.uS,0)}u.uP&&gl.uniform1f(u.uP,o.p||0);return u}
+const draw=(m,q=m.c)=>{gl.bindVertexArray(m.a);q?gl.drawElementsInstanced(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0,q):gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_INT,0)};
+let VP=new Float32Array(16),EYE=[0,10,90],BP=new Float32Array(24),cam=null,W=0,HH=0,TOPS=[],G=0;
+function shadowPass(){gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,SFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,SMT,0);gl.drawBuffers([gl.NONE]);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);use(PR.ter,{vp:SMM,p:1,t:0});draw(ter);use(PR.obj,{vp:SMM,p:1,t:0});VA.slice(0,-1).forEach(m=>draw(m));gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,SMT)}
+/* where each balloon should be, in people */
+const UP=3.6,HOLD=1.1,DOWN=3.4,ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+function people(){const s=R().skills,t=now-t0;return K.map((k,i)=>{const x=s[k];if(mode=='up')return ease((t-.12*i)/(UP-.6))*x.new;if(mode=='down')return mix(x.new,x.stay,ease((t-HOLD)/DOWN));if(mode=='done')return x.stay;return 0})}
+/* keep it smooth: lower or raise sharpness from the real frame time */
+let res=.8,ft=0,fn=0,fast=0;function tune(d){if(d<=0||d>=.1)return;ft+=d;if(++fn<24)return;const a=ft/fn;ft=fn=0;if(a>.030&&res>.5){res=Math.max(.5,res*(a>.045?.75:.87));fast=-6}else if(a<.0185&&res<1&&++fast>3){res=Math.min(1,res*1.12);fast=0}}
+function frame(ms){requestAnimationFrame(frame);if(!gl||(window.scrollY>innerHeight&&!pub))return;const pt=now;now=ms/1e3;const dl=Math.min(.1,Math.max(0,now-pt));
+ const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;tune(dl);const dpr=Math.min(devicePixelRatio||1,1.5)*res;if(cv.width!=Math.round(w*dpr)||cv.height!=Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);if(W!=w||HH!=h)cam=null;W=w;HH=h}
+ if(mode=='up'&&now-t0>UP){set('down');$('#say').textContent='Down: only some would stay'}else if(mode=='down'&&now-t0>HOLD+DOWN+.5)finish();
+ const pp=people(),mx=Math.max(...K.map(k=>R().skills[k].new)),tall=w<760,scale=(tall?120:62)/mx,gap=tall?14.4:17.5;
+ K.forEach((k,i)=>{const target=pp[i]*scale;H[i]=mode=='ready'?H[i]*Math.exp(-dl*2.2):target;const lift=Math.min(H[i],1),z=[-3,5,-1,4,-4,3][i]*(tall?.6:1),x=(i-2.5)*gap;BP.set([x+lift*Math.sin(now*.31+i*1.9)*.5,ht(x,z)+.05+H[i]+lift*Math.sin(now*.7+i)*.18,z,i],i*4)});
+ /* camera: fit the balloons between the header and the dock */
+ const pl=body.classList.contains('play'),fl=mode=='up'||mode=='down',dk=pl&&!fl?$('#dock').offsetHeight+26:24,V=.66,tv=Math.tan(V/2),th=tv*w/h;
+ let hi=Math.max(...H)+19,ub,ut;if(!pl){ub=.055;ut=tall?.60:.52;hi=19}else{ub=dk/h+.02;ut=(fl?122:100)/h}if(mode=='up')hi=Math.max(hi,34);
+ const range=hi+2.5+(pl?5:0),xh=gap*2.5+(tall?8.5:11),dist=Math.max(range/(2*tv*(1-ub-ut)),xh/th),vis=2*tv*dist,cy=-1.2-ub*vis+vis/2;
+ const go=[cy,dist];if(!cam)cam=go.slice();else{const q=1-Math.exp(-dl*(fl?5:3.2));cam=cam.map((x,i)=>x+(go[i]-x)*q)}
+ const sway=still?0:Math.sin(now*.11)*2.2,lift=Math.max(0,5-cam[0])*1;EYE=[sway,cam[0]+lift,cam[1]+3];const P=new Float32Array([1/th,0,0,0,0,1/tv,0,0,0,0,-1.0009,-1,0,-lift/cam[1]/tv*0,-2.002,0]);VP=mul(P,look(EYE,[sway*.3,cam[0],0]));
+ gl.viewport(0,0,cv.width,cv.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,SMT);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
+ 
+ G+=((mode=='up'?1:0)-G)*Math.min(1,dl*4);const bu=i=>{const id=mode=='ready'&&Math.sin(now*.5+i*2.3)>.86?.75:0;return Math.max(G,id,mode=='ready'&&i==sel?.8:0)*(.82+.18*Math.sin(now*31+i*7))};
+ {const u=use(PR.bal);for(let i=0;i<6;i++){gl.uniform4fv(u.uO,BP.subarray(i*4,i*4+4));gl.uniform4f(u.uQ,i*1.3+Math.min(H[i],1)*now*.03,Math.sin(now*.55+i*1.7)*.018,0,0);gl.uniform1f(u.uG,bu(i));[env,bsk,rop,brn].forEach((m,q)=>{gl.uniform1f(u.uM,q);draw(m)})}}
+ use(PR.obj);VA.forEach(m=>draw(m));use(PR.ter);draw(ter);use(PR.wat);gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ {const u=use(PR.sky);gl.uniformMatrix4fv(u.uI,false,inv(VP));gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3)}
+ {const u=use(PR.fla);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);for(let i=0;i<6;i++){const b=bu(i);if(b>.05){gl.uniform4f(u.uO,BP[i*4],BP[i*4+1]+2.8,BP[i*4+2],1.25+.5*b);gl.uniform1f(u.uG,b);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}gl.depthMask(true);gl.disable(gl.BLEND)}
+ TOPS=K.map((k,i)=>{const x=BP[i*4],y=BP[i*4+1]+18.9,z=BP[i*4+2],a=q=>VP[q]*x+VP[4+q]*y+VP[8+q]*z+VP[12+q],W=a(3);return[(a(0)/W*.5+.5)*w,(.5-a(1)/W*.5)*h]});
+ if(pl)tags.forEach((e,i)=>{e.style.transform=`translate(${TOPS[i][0].toFixed(1)}px,${(TOPS[i][1]-4).toFixed(1)}px) translate(-50%,-100%)`;const s=nf(mode=='ready'?0:pp[i]),b=e.firstChild;if(b.textContent!=s)b.textContent=s});
+}
+cv.onclick=e=>{if(!body.classList.contains('play')||mode!='ready')return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left;let b=0;TOPS.forEach((t,i)=>{if(Math.abs(t[0]-x)<Math.abs(TOPS[b][0]-x))b=i});pick(b)};
+if(gl){build();shadowPass();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();body.classList.add('no')})}else if(!gl)setInterval(()=>{now=performance.now()/1e3;if(mode=='up'||mode=='down')finish()},300);
+requestAnimationFrame(frame);
+window.demo={frame,pick,launch,play:()=>$('#play').click(),crowd:c=>$(`[data-c=${c}]`).click(),again:()=>$('#again').click(),pub:v=>pub=v,state:()=>({mode,sel,crowd,H:[...H],cam})};
+</script>
+</body>
+</html>
